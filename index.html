@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Border Control: Customs Tycoon — RoboForge Studios</title>
+  <meta name="description" content="3D Border Checkpoint Simulator & Hybrid Tycoon on Android. Scan cargo, stop cartel smugglers, upgrade your post, and build the Bottleman dynasty." />
+  <style>
+    :root {
+      --bg: #050912;
+      --surface: #0b1322;
+      --surface-2: #111c32;
+      --border: rgba(56, 189, 248, 0.22);
+      --cyan: #00F5D4;
+      --gold: #FFD700;
+      --blue: #38BDF8;
+      --crimson: #FF0038;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(0, 245, 212, 0.14), transparent 60%),
+        radial-gradient(800px 500px at 90% 10%, rgba(255, 215, 0, 0.11), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 14px 20px; border: 1px solid var(--border); border-radius: 18px;
+      background: rgba(11, 19, 34, 0.85); backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.4px; }
+    .badge-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 14px var(--cyan);
+    }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: color .2s; }
+    nav a:hover { color: var(--cyan); }
+
+    .hero {
+      margin-top: 34px; padding: 48px 36px; border-radius: 26px;
+      border: 1px solid rgba(0, 245, 212, 0.28);
+      background: linear-gradient(145deg, rgba(14, 24, 44, 0.96), rgba(7, 12, 24, 0.98));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: var(--gold); background: rgba(255, 215, 0, 0.12); border: 1px solid rgba(255, 215, 0, 0.35);
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.12; font-weight: 900; margin-bottom: 16px; }
+    h1 span { color: var(--cyan); }
+    .lead { color: var(--muted); font-size: 18px; max-width: 720px; margin-bottom: 28px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 24px; border-radius: 14px; font-weight: 800; font-size: 15px; text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #00F5D4, #0ea5e9); color: #050912;
+      box-shadow: 0 10px 28px rgba(0, 245, 212, 0.28);
+    }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px; margin-top: 28px;
+    }
+    .card {
+      padding: 24px; border-radius: 20px; background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .card-tag {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 8px;
+    }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .langs {
+      margin-top: 28px; padding: 22px 26px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .langs strong { color: var(--gold); }
+    footer {
+      margin-top: 42px; padding-top: 22px; border-top: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="badge-dot"></span>
+        <span>ROBOFORGE STUDIOS</span>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="app-ads.txt">app-ads.txt</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill">Android • 3D Border Checkpoint Tycoon</div>
+      <h1>Border Control: <span>Customs Tycoon</span></h1>
+      <p class="lead">
+        Take command of the highway border post. Weigh incoming rigs, inspect hidden cargo compartments
+        with 3D cutaway &amp; X-Ray scanners, face cartel ultimatums, and expand your customs empire
+        across 3 unique regions.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.roboforgestudios.tamozia" target="_blank" rel="noopener">
+          Get it on Google Play
+        </a>
+        <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <article class="card">
+        <div class="card-tag">01 • 3D Inspection</div>
+        <h3>Cutaway &amp; X-Ray Scan</h3>
+        <p>Send suspect trucks to Tomas's hangar bay, open body panels in 3D cutaway mode, scan UV documents, and breach hidden contraband stashes.</p>
+      </article>
+      <article class="card">
+        <div class="card-tag">02 • Hybrid Tycoon</div>
+        <h3>Checkpoint Automation</h3>
+        <p>Upgrade weighbridges, X-Ray arches, K-9 patrol, anti-ram bollards, and smart auto-inspector filters to scale your terminal revenue.</p>
+      </article>
+      <article class="card">
+        <div class="card-tag">03 • Choices Matter</div>
+        <h3>Honor vs. Cartel</h3>
+        <p>Reject cartel boss ultimatums and intercept armored gate-runners with spike strips, or balance family finances and Internal Affairs audits.</p>
+      </article>
+      <article class="card">
+        <div class="card-tag">04 • 3 Regions</div>
+        <h3>Highway, Seaport, Spaceport</h3>
+        <p>Progress from the Steppe Border Post to Sonny's Seaport Logistics Hub and the 2050 Orbital Cyber Spaceport.</p>
+      </article>
+    </section>
+
+    <section class="langs">
+      <div><strong>10 Languages Supported:</strong> English, Русский, Қазақша, Español, Português, Deutsch, Français, Türkçe, Bahasa Indonesia, 简体中文</div>
+      <div>Package: <code>com.roboforgestudios.tamozia</code></div>
+    </section>
+
+    <footer>
+      <span>© 2026 RoboForge Studios. All rights reserved.</span>
+      <span>
+        <a href="privacy.html">Privacy Policy</a> •
+        <a href="app-ads.txt">Authorized Sellers (app-ads.txt)</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
